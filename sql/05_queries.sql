@@ -1,14 +1,5 @@
--- =============================================================================
--- Nano PDB - Modelo Físico em PostgreSQL (13+)
--- 05_queries.sql: Consultas de demonstração e validação do modelo
--- =============================================================================
--- Execução (via Docker):
---   docker compose exec -T db psql -U nanopdb_user -d nanopdb < sql/05_queries.sql
--- =============================================================================
 
--- -----------------------------------------------------------------------------
 -- 1. Catálogo de entradas PDB com método experimental (melhor resolução primeiro)
--- -----------------------------------------------------------------------------
 SELECT
     e.codigo,
     m.nome          AS metodo_experimental,
@@ -20,10 +11,8 @@ JOIN metodo_experimental m
   ON m.id = e.id_metodo
 ORDER BY e.resolucao ASC NULLS LAST, e.codigo;
 
--- -----------------------------------------------------------------------------
 -- 2. Quantidade de entradas por método experimental (inclui métodos sem uso)
 --    Demonstra a cardinalidade (0,N) de metodo_experimental -> entrada
--- -----------------------------------------------------------------------------
 SELECT
     m.nome        AS metodo_experimental,
     COUNT(e.id)   AS total_entradas
@@ -33,10 +22,8 @@ LEFT JOIN entrada e
 GROUP BY m.id, m.nome
 ORDER BY total_entradas DESC, m.nome;
 
--- -----------------------------------------------------------------------------
 -- 3. Componentes proteicos, cadeias e quantidade de resíduos observados
 --    Inclui cadeias sem resíduos cadastrados (cardinalidade 0,N)
--- -----------------------------------------------------------------------------
 SELECT
     e.codigo,
     cp.numero_componente,
@@ -55,10 +42,8 @@ LEFT JOIN residuo_de_aminoacido r
 GROUP BY e.codigo, cp.numero_componente, cp.nome, cp.sequencia, c.cod_cadeia, c.cod_cadeia_autor
 ORDER BY e.codigo, cp.numero_componente, c.cod_cadeia;
 
--- -----------------------------------------------------------------------------
 -- 4. Reconstrução completa das coordenadas atômicas da entrada '1CRN'
 --    Exibe também conformações alternativas (cod_alt_pos)
--- -----------------------------------------------------------------------------
 SELECT
     e.codigo,
     me.numero_modelo,
@@ -83,10 +68,8 @@ JOIN cadeia_proteica c
 WHERE e.codigo = '1CRN'
 ORDER BY me.numero_modelo, pa.id_registro;
 
--- -----------------------------------------------------------------------------
 -- 5. Carbonos alfa (CA) de todas as entradas
 --    Explora o índice composto idx_posicao_elemento_atomo (elemento, nome_atomo)
--- -----------------------------------------------------------------------------
 SELECT
     e.codigo,
     me.numero_modelo,
@@ -108,10 +91,8 @@ WHERE pa.elemento = 'C'
   AND pa.nome_atomo = 'CA'
 ORDER BY e.codigo, me.numero_modelo, c.cod_cadeia, r.pos_sequencia;
 
--- -----------------------------------------------------------------------------
 -- 6. Comparação de coordenadas entre Modelo 1 e Modelo 2 da entrada RMN '1D3Z'
 --    Calcula o deslocamento euclidiano (em Ångströms) de cada átomo
--- -----------------------------------------------------------------------------
 SELECT
     e.codigo,
     c.cod_cadeia,
@@ -144,9 +125,7 @@ JOIN cadeia_proteica c
 WHERE e.codigo = '1D3Z'
 ORDER BY c.cod_cadeia, r.pos_sequencia, p1.id_registro;
 
--- -----------------------------------------------------------------------------
 -- 7. Resumo quantitativo por entrada PDB
--- -----------------------------------------------------------------------------
 SELECT
     e.codigo,
     COUNT(DISTINCT cp.id) AS total_componentes,

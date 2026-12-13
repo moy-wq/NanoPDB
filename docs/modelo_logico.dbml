@@ -1,0 +1,75 @@
+// Nano PDB - Modelo Lógico (DBML)
+
+Table MetodoExperimental {
+  id uuid [pk, not null]
+  nome varchar(100) [not null, unique]
+}
+
+Table Entrada {
+  id uuid [pk, not null]
+  codigo varchar(12) [not null, unique]
+  titulo text [not null]
+  dataLiberacao date [not null]
+  resolucao decimal(6,3)
+  idMetodo uuid [not null, ref: > MetodoExperimental.id]
+}
+
+Table ComponenteProteico {
+  id uuid [pk, not null]
+  idEntrada uuid [not null, ref: > Entrada.id]
+  numeroComponente integer [not null]
+  nome varchar(255) [not null]
+  sequencia text [not null]
+
+  Indexes {
+    (idEntrada, numeroComponente) [unique]
+  }
+}
+
+Table CadeiaProteica {
+  id uuid [pk, not null]
+  idComponenteProteico uuid [not null, ref: > ComponenteProteico.id]
+  codCadeia varchar(10) [not null]
+  codCadeiaAutor varchar(10)
+
+  Indexes {
+    (idComponenteProteico, codCadeia) [unique]
+  }
+}
+
+Table ResiduoDeAminoacido {
+  id uuid [pk, not null]
+  idCadeia uuid [not null, ref: > CadeiaProteica.id]
+  posSequencia integer [not null]
+
+  Indexes {
+    (idCadeia, posSequencia) [unique]
+  }
+}
+
+Table ModeloEstrutural {
+  id uuid [pk, not null]
+  idEntrada uuid [not null, ref: > Entrada.id]
+  numeroModelo integer [not null]
+
+  Indexes {
+    (idEntrada, numeroModelo) [unique]
+  }
+}
+
+Table PosicaoAtomica {
+  id uuid [pk, not null]
+  idResiduo uuid [not null, ref: > ResiduoDeAminoacido.id]
+  idModeloEstrutural uuid [not null, ref: > ModeloEstrutural.id]
+  idRegistro integer [not null]
+  nomeAtomo varchar(10) [not null]
+  elemento varchar(2) [not null]
+  codAltPos char(1)
+  coordenadaX decimal(8,3) [not null]
+  coordenadaY decimal(8,3) [not null]
+  coordenadaZ decimal(8,3) [not null]
+
+  Indexes {
+    (idModeloEstrutural, idRegistro) [unique]
+  }
+}

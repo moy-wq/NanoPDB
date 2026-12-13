@@ -1,0 +1,16 @@
+# Variáveis de ambiente locais
+.env
+
+# Dados locais, backups e logs do PostgreSQL
+*.dump
+*.backup
+*.log
+pgdata/
+
+# Arquivos temporários de sistema e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
