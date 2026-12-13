@@ -8,13 +8,13 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-nanopdb_user}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nanopdb_pass}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - nanopdb_pgdata:/var/lib/postgresql/data
-      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
-      - ./sql/02_indexes.sql:/docker-entrypoint-initdb.d/02_indexes.sql:ro
-      - ./sql/03_triggers.sql:/docker-entrypoint-initdb.d/03_triggers.sql:ro
-      - ./sql/04_seed.sql:/docker-entrypoint-initdb.d/04_seed.sql:ro
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro,z
+      - ./sql/02_indexes.sql:/docker-entrypoint-initdb.d/02_indexes.sql:ro,z
+      - ./sql/03_triggers.sql:/docker-entrypoint-initdb.d/03_triggers.sql:ro,z
+      - ./sql/04_seed.sql:/docker-entrypoint-initdb.d/04_seed.sql:ro,z
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nanopdb_user} -d ${POSTGRES_DB:-nanopdb}"]
       interval: 5s
