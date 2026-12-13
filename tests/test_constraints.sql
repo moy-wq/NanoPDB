@@ -87,11 +87,7 @@ BEGIN
     )
     VALUES (v_res_a, v_mod_a, 1, 'CA', 'C', NULL, 1.000, 2.000, 3.000)
     RETURNING id INTO v_pos_a;
-
-    -- =========================================================================
     -- 1. TESTES DE RESTRIÇÕES UNIQUE
-    -- =========================================================================
-
     -- Teste 1: uq_metodo_experimental_nome
     BEGIN
         INSERT INTO metodo_experimental (nome) VALUES ('__TEST_METODO_USADO__');
@@ -163,11 +159,7 @@ BEGIN
         v_passed := v_passed + 1;
         RAISE NOTICE '[OK] Teste 7: uq_posicao_modelo_registro bloqueou duplicata.';
     END;
-
-    -- =========================================================================
     -- 2. TESTES DE RESTRIÇÕES CHECK
-    -- =========================================================================
-
     -- Teste 8: ck_entrada_resolucao (resolucao <= 0)
     BEGIN
         INSERT INTO entrada (codigo, titulo, data_liberacao, resolucao, id_metodo)
@@ -220,11 +212,7 @@ BEGIN
         v_passed := v_passed + 1;
         RAISE NOTICE '[OK] Teste 12: ck_posicao_registro bloqueou valor <= 0.';
     END;
-
-    -- =========================================================================
     -- 3. TESTES DA REGRA DE NEGÓCIO 4 (TRIGGER)
-    -- =========================================================================
-
     -- Teste 13: INSERT ligando resíduo da entrada A a modelo da entrada B
     BEGIN
         INSERT INTO posicao_atomica (
@@ -248,11 +236,7 @@ BEGIN
         v_passed := v_passed + 1;
         RAISE NOTICE '[OK] Teste 14: trigger bloqueou UPDATE cruzado entre entradas (Regra 4).';
     END;
-
-    -- =========================================================================
     -- 4. TESTES DE INTEGRIDADE REFERENCIAL (RESTRICT / CASCADE)
-    -- =========================================================================
-
     -- Teste 15: ON DELETE RESTRICT em metodo_experimental usado por entrada
     BEGIN
         DELETE FROM metodo_experimental WHERE id = v_metodo_usado;
