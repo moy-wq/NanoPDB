@@ -1,0 +1,5 @@
+# Driver PostgreSQL para Python (opcional: view_pymol.py também possui fallback via docker compose)
+psycopg[binary]>=3.1
+
+# PyMOL (instale via pacote do sistema no Fedora: `sudo dnf install pymol`
+# ou via Conda: `conda install -c conda-forge pymol-open-source`)

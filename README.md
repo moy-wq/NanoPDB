@@ -19,6 +19,8 @@ NanoPDB/
 │   ├── 03_triggers.sql        # Trigger para garantir a Regra de Negócio 4
 │   ├── 04_seed.sql            # Dados de exemplo (1CRN, 4HHB e 1D3Z)
 │   └── 05_queries.sql         # Consultas de demonstração e validação
+├── scripts/                   # Utilitários em Python
+│   └── view_pymol.py          # Reconstrói .pdb a partir do banco e abre no PyMOL
 └── tests/                     # Validação automatizada de restrições
     └── test_constraints.sql   # 17 testes (UNIQUE, CHECK, RESTRICT/CASCADE e Regra 4)
 ```
@@ -75,4 +77,43 @@ docker compose exec db psql -U nanopdb_user -d nanopdb
 
 ```bash
 docker compose down -v && docker compose up -d
+```
+
+## Visualização 3D com PyMOL
+
+O script [scripts/view_pymol.py](scripts/view_pymol.py) consulta as coordenadas no PostgreSQL, reconstrói o formato padrão `.pdb` (incluindo múltiplos modelos `MODEL`/`ENDMDL` e conformações alternativas) e abre a proteína no **PyMOL**.
+
+### Instalação do PyMOL (escolha uma opção)
+
+```bash
+# Fedora
+sudo dnf install pymol python3-qt5
+
+# ou via Conda (conda-forge)
+conda install -c conda-forge pymol-open-source
+```
+
+*(Opcional)* Instale o driver PostgreSQL para conexão direta sem usar `docker compose exec`:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Exemplos de uso
+
+```bash
+# Listar entradas disponíveis no banco
+python3 scripts/view_pymol.py --list
+
+# Abrir uma proteína diretamente no PyMOL
+python3 scripts/view_pymol.py 1CRN
+
+# Abrir apenas um modelo específico (ex.: RMN 1D3Z)
+python3 scripts/view_pymol.py 1D3Z --modelo 1
+
+# Exportar o arquivo .pdb sem abrir o PyMOL
+python3 scripts/view_pymol.py 4HHB --export-only
+
+# Renderizar imagem PNG em modo headless
+python3 scripts/view_pymol.py 1CRN --png exports/1CRN.png
 ```
