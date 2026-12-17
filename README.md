@@ -12,7 +12,7 @@ NanoPDB/
 ├── docker-compose.yml         # Instância local do PostgreSQL 16 com inicialização automática
 ├── .env.example               # Exemplo de variáveis de ambiente
 ├── .gitignore                 # Arquivos ignorados pelo Git
-├── docs/                      # Artefatos do trabalho (artigo, especificação, DER e DBML)
+├── docs/                      # Artefatos do trabalho (DER e DBML)
 ├── sql/                       # Scripts SQL em ordem de execução
 │   ├── 01_schema.sql          # DDL das 7 tabelas, PKs, FKs, UNIQUEs e CHECKs
 │   ├── 02_indexes.sql         # Os 8 índices definidos no modelo físico
